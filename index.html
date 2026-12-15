@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Element Explorer — Interactive Chemistry Learning Platform</title>
+    <meta name="description" content="Explore all 118 chemical elements through interactive 3D WebGL atomic models, periodic table trends, and detailed physical and chemical properties.">
+    
+    <!-- Google Fonts for High-Tech Scientific Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/periodic-table.css">
+    <link rel="stylesheet" href="styles/explorer.css">
+    <link rel="stylesheet" href="styles/applications.css">
+    <link rel="stylesheet" href="styles/element-market.css">
+    <link rel="stylesheet" href="styles/compare.css">
+    <link rel="stylesheet" href="styles/trends.css">
+    <link rel="stylesheet" href="styles/quiz.css">
+</head>
+<body>
+
+    <!-- Application Top Header & Global Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <div class="app-brand" onclick="window.location.hash='home'">
+                <div class="brand-atom-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+                        <circle cx="12" cy="12" r="2.5" fill="#00f0ff"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">3D Element Explorer</span>
+                    <span class="brand-tagline">Chemistry Learning Platform</span>
+                </div>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <nav class="app-nav" role="tablist">
+                <a href="#home" class="nav-link is-active" data-view="home" role="tab">
+                    <span class="nav-icon">🏠</span> Home
+                </a>
+                <a href="#table" class="nav-link" data-view="table" role="tab">
+                    <span class="nav-icon">🧪</span> Periodic Table
+                </a>
+                <a href="#explorer" class="nav-link" data-view="explorer" role="tab">
+                    <span class="nav-icon">🔬</span> Explore Element
+                </a>
+                <a href="#applications" class="nav-link" data-view="applications" role="tab">
+                    <span class="nav-icon">🏭</span> Applications
+                </a>
+                <a href="#market" class="nav-link" data-view="market" role="tab">
+                    <span class="nav-icon">📊</span> Element Market
+                </a>
+                <a href="#compare" class="nav-link" data-view="compare" role="tab">
+                    <span class="nav-icon">⚖️</span> Compare
+                </a>
+                <a href="#trends" class="nav-link" data-view="trends" role="tab">
+                    <span class="nav-icon">📈</span> Trends
+                </a>
+                <a href="#quiz" class="nav-link" data-view="quiz" role="tab">
+                    <span class="nav-icon">🎓</span> Quiz
+                </a>
+                <a href="#about" class="nav-link" data-view="about" role="tab">
+                    <span class="nav-icon">ℹ️</span> About
+                </a>
+            </nav>
+
+            <!-- Actions: Random Element -->
+            <div class="header-actions">
+                <button class="btn-random" id="btn-random-element" title="Discover a random element">
+                    <span>🎲</span>
+                    <span>Surprise Element</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prominent Global Search Bar Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-bar-wrap">
+                <span class="search-input-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </span>
+                <input type="text"
+                       id="global-search-input"
+                       class="search-input"
+                       placeholder="Search element by name, symbol or atomic number (e.g. Carbon, C, 6)..."
+                       autocomplete="off"
+                       aria-label="Search chemical elements">
+                <span class="search-shortcut-badge">Press <kbd>/</kbd></span>
+            </div>
+
+            <!-- Autocomplete Dropdown List -->
+            <div class="search-dropdown" id="search-dropdown-results" style="display: none;" role="listbox">
+                <!-- Dynamically populated results -->
+            </div>
+
+            <!-- Quick Search Example Tags -->
+            <div class="search-quick-tags">
+                <span class="quick-label">Try searching:</span>
+                <button class="quick-tag" data-query="Carbon">Carbon</button>
+                <button class="quick-tag" data-query="C">C</button>
+                <button class="quick-tag" data-query="6">6</button>
+                <button class="quick-tag" data-query="Gold">Gold (Au)</button>
+                <button class="quick-tag" data-query="Mercury">Mercury (Hg)</button>
+                <button class="quick-tag" data-query="Uranium">Uranium (92)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area with Dynamic Views -->
+    <main class="app-main">
+
+        <!-- ===================================================================
+             1. HOME / DASHBOARD VIEW
+             =================================================================== -->
+        <section class="view-section is-active" id="view-home">
+            <!-- Hero Banner -->
+            <div class="home-hero-banner">
+                <div class="hero-glow-orb"></div>
+                <div class="home-hero-content">
+                    <div class="hero-badge">
+                        <span>✨</span>
+                        <span>Interactive 3D Chemistry Learning Experience</span>
+                    </div>
+                    <h1 class="hero-title">Explore All 118 Elements in Interactive 3D</h1>
+                    <p class="hero-desc">
+                        Journey through the atomic world. Visualize electron shells in real-time WebGL, explore natural physical appearances, compare periodic trends, and discover the foundational building blocks of the universe.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-primary-glow" id="btn-hero-explore">Open Periodic Table ➔</button>
+                        <button class="btn-secondary-glass" id="btn-hero-compare">Compare Elements</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Strip -->
+            <div class="home-stats-strip">
+                <div class="stat-metric-card">
+                    <div class="metric-number">118</div>
+                    <div class="metric-label">Confirmed Elements</div>
+                </div>
+                <div class="stat-metric-card">
+                    <div class="metric-number">94</div>
+                    <div class="metric-label">Naturally Occurring</div>
+                </div>
+                <div class="stat-metric-card">
+                    <div class="metric-number">24</div>
+                    <div class="metric-label">Synthetic Elements</div>
+                </div>
+                <div class="stat-metric-card">
+                    <div class="metric-number">7</div>
+                    <div class="metric-label">Periodic Rows (Periods)</div>
+                </div>
+                <div class="stat-metric-card">
+                    <div class="metric-number">18</div>
+                    <div class="metric-label">Chemical Groups</div>
+                </div>
+            </div>
+
+            <!-- Featured Element & Category Launchpad -->
+            <div class="home-grid-layout">
+                <div id="home-featured-card">
+                    <!-- Loaded dynamically in app.js -->
+                </div>
+
+                <div class="home-categories-block">
+                    <h2 class="categories-block-title">
+                        <span>🏷️</span>
+                        <span>Element Families</span>
+                    </h2>
+                    <div class="home-cat-grid">
+                        <div class="home-cat-card cat-alkali" data-category="alkali metal">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Alkali metals</span>
+                            <span class="cat-card-count">Group 1 • 6 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-alkaline" data-category="alkaline earth">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Alkaline earth metals</span>
+                            <span class="cat-card-count">Group 2 • 6 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-transition" data-category="transition metal">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Transition metals</span>
+                            <span class="cat-card-count">d-block • 38 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-post-transition" data-category="post-transition">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Post-transition metals</span>
+                            <span class="cat-card-count">p-block • 10 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-metalloid" data-category="metalloid">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Metalloids</span>
+                            <span class="cat-card-count">Semimetals • 7 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-nonmetal" data-category="nonmetal">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Reactive nonmetals</span>
+                            <span class="cat-card-count">p-block • 7 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-halogen" data-category="halogen">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Halogens</span>
+                            <span class="cat-card-count">Group 17 • 6 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-noble" data-category="noble gas">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Noble gases</span>
+                            <span class="cat-card-count">Group 18 • 7 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-lanthanide" data-category="lanthanide">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Lanthanides</span>
+                            <span class="cat-card-count">4f-block • 15 elements</span>
+                        </div>
+                        <div class="home-cat-card cat-actinide" data-category="actinide">
+                            <span class="cat-indicator-dot"></span>
+                            <span class="cat-card-name">Actinides</span>
+                            <span class="cat-card-count">5f-block • 15 elements</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Small Home Footer: Designed & Developed by Our Team -->
+            <div class="home-team-footer">
+                <span class="home-team-footer-text">✨ Designed & Developed by Our Team</span>
+                <a href="#about" class="home-team-link" onclick="window.switchAppView ? window.switchAppView('about') : null">Meet the Creators ➔</a>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             2. PERIODIC TABLE VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-table">
+            <div class="periodic-table-view-wrapper">
+                <!-- Filters & Controls Toolbar -->
+                <div class="pt-controls-panel">
+                    <!-- Category Filters -->
+                    <div class="pt-filter-group">
+                        <span class="pt-filter-label">Categories:</span>
+                        <div class="pt-chips-row">
+                            <button class="pt-filter-btn pt-filter-cat is-active" data-filter="all">All Elements</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="metals">Metals</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="nonmetals">Nonmetals</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="metalloid">Metalloids</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="noble gas">Noble Gases</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="halogen">Halogens</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="alkali metal">Alkali Metals</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="alkaline earth">Alkaline Earth</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="transition metal">Transition Metals</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="lanthanide">Lanthanides</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="actinide">Actinides</button>
+                            <button class="pt-filter-btn pt-filter-cat" data-filter="radioactive">Radioactive</button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Row: State, Temperature Slider, Heatmap -->
+                    <div class="pt-advanced-controls-row">
+                        <!-- State of matter filter -->
+                        <div class="pt-chips-row">
+                            <button class="pt-filter-btn pt-filter-state is-active" data-state="all">All States</button>
+                            <button class="pt-filter-btn pt-filter-state" data-state="solid">Solid</button>
+                            <button class="pt-filter-btn pt-filter-state" data-state="liquid">Liquid</button>
+                            <button class="pt-filter-btn pt-filter-state" data-state="gas">Gas</button>
+                        </div>
+
+                        <!-- Real-time Temperature Simulation Slider -->
+                        <div class="pt-temp-control-wrap">
+                            <span class="temp-label">🌡️ Temperature:</span>
+                            <input type="range" id="pt-temp-slider" class="temp-slider-input" min="0" max="6000" step="25" value="298.15">
+                            <div class="temp-display-cluster">
+                                <span id="temp-display-k">298 K</span>
+                                <span id="temp-display-c" class="temp-c">(25 °C)</span>
+                            </div>
+                        </div>
+
+                        <!-- Heatmap Overlay Selector -->
+                        <div class="pt-heatmap-control-wrap">
+                            <label for="pt-heatmap-select" class="temp-label">🔥 Heatmap:</label>
+                            <select id="pt-heatmap-select" class="heatmap-select">
+                                <option value="none">Standard Categories</option>
+                                <option value="atomicRadius">Atomic Radius (pm)</option>
+                                <option value="electronegativity">Electronegativity (Pauling)</option>
+                                <option value="firstIonizationEnergy">1st Ionization Energy (kJ/mol)</option>
+                                <option value="meltingPointK">Melting Point (K)</option>
+                                <option value="boilingPointK">Boiling Point (K)</option>
+                                <option value="density">Density (g/cm³)</option>
+                            </select>
+                            <div class="pt-heatmap-legend" id="pt-heatmap-legend" style="display: none;">
+                                <span>Low</span>
+                                <div class="legend-gradient-bar"></div>
+                                <span>High</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Periodic Table Grid Scroll Container -->
+                <div class="periodic-table-scroll-container">
+                    <div id="main-periodic-table-mount">
+                        <!-- Rendered by PeriodicTable component -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             3. EXPLORE ELEMENT VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-explorer">
+            <div id="element-explorer-mount">
+                <!-- Rendered by ElementExplorer component -->
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             4. APPLICATIONS / REAL-WORLD USES VIEW (REQUIREMENT 2)
+             =================================================================== -->
+        <section class="view-section" id="view-applications" style="display: none;">
+            <div id="element-applications-mount">
+                <!-- Rendered by ElementApplications component -->
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             4b. ELEMENT MARKET / COMMODITY DASHBOARD VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-market" style="display: none;">
+            <div id="element-market-mount">
+                <!-- Rendered by ElementMarket component -->
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             5. COMPARE ELEMENTS VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-compare">
+            <div id="element-comparator-mount">
+                <!-- Rendered by ElementComparator component -->
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             6. PERIODIC TRENDS VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-trends">
+            <div id="periodic-trends-mount">
+                <!-- Rendered by PeriodicTrends component -->
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             7. CHEMISTRY QUIZ VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-quiz">
+            <div id="chemistry-quiz-mount">
+                <!-- Rendered by ChemistryQuiz component -->
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             8. ABOUT VIEW
+             =================================================================== -->
+        <section class="view-section" id="view-about">
+            <div class="about-page-wrapper">
+                <h1 class="about-title">About 3D Element Explorer</h1>
+                <p class="about-subtitle">An interactive digital chemistry laboratory & educational platform</p>
+
+                <div class="about-card-section">
+                    <h3 class="about-sec-heading">Project Concept & Mission</h3>
+                    <p class="about-text">
+                        <strong>3D Element Explorer</strong> was built to transform static chemistry education into an immersive, interactive scientific exploration. For centuries, chemistry students have memorized the two-dimensional periodic table. This project enables learners to answer five fundamental questions for any of the 118 elements:
+                    </p>
+                    <p class="about-text" style="font-weight: 600; color: var(--blue-accent);">
+                        “What is this element?” → “What does its atom look like?” → “What are its properties?” → “How does it behave?” → “Where is it used?”
+                    </p>
+                </div>
+
+                <div class="about-card-section">
+                    <h3 class="about-sec-heading">Scientific Disclaimer on 3D Atomic Models</h3>
+                    <div class="about-callout-warning">
+                        <strong>Conceptual Visual Representation:</strong>
+                        The 3D atomic simulations in this platform are educational visualization models. In physical reality, subatomic electrons behave according to quantum mechanics as probability wavefunctions rather than miniature planetary bodies in fixed orbits. Furthermore, atomic nuclei are approximately 100,000 times smaller than the surrounding electron cloud. For visual clarity and educational utility, particle sizes, orbital distances, and velocities have been conceptually scaled.
+                    </div>
+                </div>
+
+                <div class="about-card-section">
+                    <h3 class="about-sec-heading">Curated Scientific Datasets & References</h3>
+                    <ul class="reference-list">
+                        <li>✦ <strong>IUPAC</strong> (International Union of Pure and Applied Chemistry) — Official atomic weights, element names, and symbols</li>
+                        <li>✦ <strong>NIST</strong> (National Institute of Standards and Technology) — Physical Reference Data & Atomic Spectra Database</li>
+                        <li>✦ <strong>CRC Handbook of Chemistry and Physics</strong> — Thermodynamic constants, electronegativities, and crystal structures</li>
+                        <li>✦ <strong>Wikimedia Commons & Public Domain Archives</strong> — Natural specimen photography and historical discovery documentation</li>
+                    </ul>
+                </div>
+
+                <div class="about-card-section">
+                    <h3 class="about-sec-heading">Technical Architecture</h3>
+                    <p class="about-text">
+                        Built with modern WebGL and <strong>Three.js</strong>, vanilla ES6+ modular JavaScript, and CSS3 Glassmorphism design principles. Designed to run ultra-smoothly on modern desktop, tablet, and mobile browsers with zero external framework overhead.
+                    </p>
+                </div>
+
+                <!-- Meet Our Team & Interactive Credits Section -->
+                <div class="about-card-section about-team-section" id="about-team-section">
+                    <div class="team-section-header">
+                        <span class="team-icon">👥</span>
+                        <div class="team-title-wrap">
+                            <h2 class="about-sec-heading">Meet Our Team</h2>
+                            <p class="team-sec-subtitle">The creators, developers, and chemistry enthusiasts behind the 3D Element Explorer platform.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Team Cards Grid (Exact 7 Team Members) -->
+                    <div class="team-cards-grid" id="team-cards-grid">
+                        <!-- 1. Shubham Kumar -->
+                        <div class="team-member-card" data-member="Shubham Kumar" data-initials="SK" data-symbol="⚛️" data-color="#00f0ff" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Shubham Kumar">
+                            <div class="avatar-ring-glow" style="--accent: #00f0ff;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">SK</span>
+                                    <span class="avatar-symbol">⚛️</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Shubham Kumar</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+
+                        <!-- 2. Shourya Singh -->
+                        <div class="team-member-card" data-member="Shourya Singh" data-initials="SS" data-symbol="🧪" data-color="#3b82f6" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Shourya Singh">
+                            <div class="avatar-ring-glow" style="--accent: #3b82f6;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">SS</span>
+                                    <span class="avatar-symbol">🧪</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Shourya Singh</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+
+                        <!-- 3. Pulkit Jain -->
+                        <div class="team-member-card" data-member="Pulkit Jain" data-initials="PJ" data-symbol="🔬" data-color="#8b5cf6" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Pulkit Jain">
+                            <div class="avatar-ring-glow" style="--accent: #8b5cf6;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">PJ</span>
+                                    <span class="avatar-symbol">🔬</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Pulkit Jain</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+
+                        <!-- 4. Sashank Sekhar Panda -->
+                        <div class="team-member-card" data-member="Sashank Sekhar Panda" data-initials="SP" data-symbol="⚡" data-color="#f59e0b" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Sashank Sekhar Panda">
+                            <div class="avatar-ring-glow" style="--accent: #f59e0b;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">SP</span>
+                                    <span class="avatar-symbol">⚡</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Sashank Sekhar Panda</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+
+                        <!-- 5. Saksham Kumar Sinha -->
+                        <div class="team-member-card" data-member="Saksham Kumar Sinha" data-initials="SK" data-symbol="🧬" data-color="#10b981" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Saksham Kumar Sinha">
+                            <div class="avatar-ring-glow" style="--accent: #10b981;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">SK</span>
+                                    <span class="avatar-symbol">🧬</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Saksham Kumar Sinha</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+
+                        <!-- 6. Sanvi -->
+                        <div class="team-member-card" data-member="Sanvi" data-initials="S" data-symbol="🌌" data-color="#ec4899" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Sanvi">
+                            <div class="avatar-ring-glow" style="--accent: #ec4899;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">S</span>
+                                    <span class="avatar-symbol">🌌</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Sanvi</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+
+                        <!-- 7. Shailja -->
+                        <div class="team-member-card" data-member="Shailja" data-initials="S" data-symbol="🪐" data-color="#6366f1" tabindex="0" role="button" aria-expanded="false" aria-label="View contributor details for Shailja">
+                            <div class="avatar-ring-glow" style="--accent: #6366f1;">
+                                <div class="avatar-circle">
+                                    <span class="avatar-initials">S</span>
+                                    <span class="avatar-symbol">🪐</span>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">Shailja</h4>
+                                <span class="member-tag">Contributor</span>
+                            </div>
+                            <span class="card-expand-hint">Tap to view</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Compact Member Detail Panel -->
+                    <div class="team-detail-panel" id="team-detail-panel" style="display: none;">
+                        <div class="detail-panel-inner">
+                            <div class="panel-avatar-wrap">
+                                <div class="panel-avatar-circle" id="panel-avatar-circle">
+                                    <span id="panel-initials">SK</span>
+                                    <span id="panel-symbol">⚛️</span>
+                                </div>
+                            </div>
+                            <div class="panel-content">
+                                <div class="panel-top-row">
+                                    <h3 class="panel-member-name" id="panel-name">Shubham Kumar</h3>
+                                    <button class="btn-close-team-panel" id="btn-close-team-panel" aria-label="Close contributor details">✕</button>
+                                </div>
+                                <p class="panel-quote" id="panel-msg">Proud contributor to the 3D Element Explorer Chemistry project.</p>
+                                <div class="panel-badge-row">
+                                    <span class="panel-badge">✦ Project Contributor</span>
+                                    <span class="panel-badge">🧪 3D Chemistry Learning System</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Page Official Credits Footer -->
+                    <div class="team-credits-footer">
+                        <p class="credits-statement">
+                            Made by <strong>Shubham Kumar</strong>, <strong>Shourya Singh</strong>, <strong>Pulkit Jain</strong>, <strong>Sashank Sekhar Panda</strong>, <strong>Saksham Kumar Sinha</strong>, <strong>Sanvi</strong> & <strong>Shailja</strong>.
+                        </p>
+                        <p class="credits-subtext">3D Element Explorer | Chemistry Learning Project</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Hover Preview Tooltip for Periodic Table Tiles -->
+    <div class="pt-hover-tooltip" id="pt-hover-tooltip"></div>
+
+    <!-- Application Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-credits">
+                <strong>3D Element Explorer</strong> • Interactive Chemistry Learning Platform • All 118 Elements (H to Og)
+            </div>
+            <div class="footer-links">
+                <a href="#table" class="footer-link">Periodic Table</a>
+                <a href="#explorer" class="footer-link">3D Models</a>
+                <a href="#applications" class="footer-link">Applications</a>
+                <a href="#market" class="footer-link">Element Market</a>
+                <a href="#compare" class="footer-link">Comparator</a>
+                <a href="#trends" class="footer-link">Trends</a>
+                <a href="#about" class="footer-link">Scientific Notes</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js 3D Engine & OrbitControls -->
+    <script src="libs/three.min.js"></script>
+    <script src="libs/OrbitControls.js"></script>
+
+    <!-- Comprehensive 118 Elements Chemistry Dataset & Real-World Enrichment -->
+    <script src="scripts/data/elements.js"></script>
+    <script src="scripts/data/element-market.js"></script>
+    <script src="scripts/data/element-applications.js"></script>
+    <script src="scripts/data/enrich-dataset.js"></script>
+
+    <!-- Real-World Market & Applications Services -->
+    <script src="scripts/market-service.js"></script>
+
+    <!-- Application Modules -->
+    <script src="scripts/three-atom.js"></script>
+    <script src="scripts/periodic-table.js"></script>
+    <script src="scripts/element-explorer.js"></script>
+    <script src="scripts/applications.js"></script>
+    <script src="scripts/element-market.js"></script>
+    <script src="scripts/compare.js"></script>
+    <script src="scripts/trends.js"></script>
+    <script src="scripts/quiz.js"></script>
+    <script src="scripts/app.js"></script>
+
+</body>
+</html>

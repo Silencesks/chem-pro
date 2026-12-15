@@ -1,0 +1,262 @@
+/* ==========================================================================
+   CHEMISTRY QUIZ VIEW STYLES
+   Interactive educational challenge and flashcard component
+   ========================================================================== */
+
+.quiz-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.quiz-header-card {
+    background: var(--bg-glass-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(16px);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.quiz-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.quiz-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.quiz-stats-cluster {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.stat-pill {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border-glass);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.sp-k {
+    color: var(--text-muted);
+}
+
+.sp-v {
+    color: var(--blue-accent);
+    font-family: var(--font-mono);
+}
+
+/* Main Quiz Question Card */
+.quiz-card {
+    background: var(--bg-glass-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    padding: 2.25rem;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-glass);
+}
+
+.quiz-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.badge-q-type {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--blue-accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    letter-spacing: 0.05em;
+}
+
+.hint-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.quiz-prompt {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin-bottom: 1.75rem;
+}
+
+/* Options Grid */
+.quiz-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 650px) {
+    .quiz-options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn-quiz-option {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.btn-quiz-option:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateY(-2px);
+}
+
+.opt-key {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.opt-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.opt-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.opt-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Correct / Wrong Option Highlights */
+.btn-quiz-option.is-correct {
+    background: rgba(16, 185, 129, 0.25) !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-quiz-option.is-correct .opt-key {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.btn-quiz-option.is-wrong {
+    background: rgba(244, 63, 94, 0.25) !important;
+    border-color: #f43f5e !important;
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
+}
+
+.btn-quiz-option.is-wrong .opt-key {
+    background: #f43f5e;
+    color: #ffffff;
+}
+
+/* Feedback Box */
+.quiz-feedback-box {
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    animation: fadeInView 0.25s ease;
+}
+
+.quiz-feedback-box.fb-correct {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.quiz-feedback-box.fb-wrong {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.fb-icon {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.fb-msg {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.btn-view-in-explorer {
+    align-self: flex-start;
+    background: var(--blue-accent);
+    color: #070b14;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-view-in-explorer:hover {
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+.quiz-actions-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-skip-q {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-skip-q:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+}
